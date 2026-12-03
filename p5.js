@@ -109,7 +109,6 @@ function draw() {
     //sound button
     image(
         menuMusicEnabled ? openSound : closedSound, 675, 10, 150, 150);
-    drawMouseCoordinates();
 
 
 
@@ -118,7 +117,6 @@ function draw() {
     //split between menu and level 1
     } else if (screen === "levelone") {
         background(0);
-        drawMouseCoordinates();
         drawStars();
     if (!levelOneComplete) {
         moveCharacter();
@@ -345,13 +343,6 @@ function moveCharacterAxis(dx, dy) {
 
 function rectanglesOverlap(ax, ay, aw, ah, bx, by, bw, bh) { //genuinely some bs dude | this is checking overlap using rectangular hitboxes
     return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
-}
-//
-function drawMouseCoordinates() {
-    fill(300);
-    noStroke();
-    textSize(12);
-    text("x: " + round(mouseX) + ", y: " + round(mouseY), 10, 20);
 }
 
 function drawStars() {
